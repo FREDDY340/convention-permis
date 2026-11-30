@@ -67,7 +67,7 @@ export const TrustCardsBanner: React.FC<{ className?: string }> = ({ className =
               Agrément n°
             </span>
             <span className="text-white font-black text-sm sm:text-base tracking-wide font-mono leading-tight whitespace-nowrap">
-              E2037500010
+              E 26 075 0009 0
             </span>
             <span className="text-zinc-400 text-[10px] sm:text-[11px] leading-tight whitespace-nowrap">
               Établissement agréé

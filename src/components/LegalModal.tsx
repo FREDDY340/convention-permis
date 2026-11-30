@@ -136,7 +136,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                       <li><strong>SIRET :</strong> 988 877 668 00018</li>
                       <li><strong>Siège social :</strong> 221 rue de la Convention, 75015 Paris</li>
                       <li><strong>Agence :</strong> 122 rue de l'Abbé Groult, 75015 Paris</li>
-                      <li><strong>Numéro d'agrément préfectoral :</strong> E2037500010</li>
+                      <li><strong>Numéro d'agrément préfectoral :</strong> E 26 075 0009 0</li>
                       <li><strong>Téléphone :</strong> 06 99 77 45 76</li>
                       <li><strong>Email :</strong> contact@conventionpermis.fr</li>
                       <li><strong>Directrice de la publication :</strong> Wissem Beggar, présidente</li>
