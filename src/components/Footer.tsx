@@ -154,6 +154,12 @@ export const Footer: React.FC<FooterProps> = ({
               Mentions légales
             </button>
             <button 
+              onClick={() => onOpenLegal('label')} 
+              className="text-left text-sm hover:text-white transition-colors"
+            >
+              Label qualité et documents
+            </button>
+            <button 
               onClick={() => onOpenLegal('privacy')} 
               className="text-left text-sm hover:text-white transition-colors"
             >
@@ -230,6 +236,13 @@ export const Footer: React.FC<FooterProps> = ({
               className="hover:text-zinc-300 transition-colors"
             >
               Mentions Légales
+            </button>
+            <span>•</span>
+            <button 
+              onClick={() => onOpenLegal('label')} 
+              className="hover:text-zinc-300 transition-colors"
+            >
+              Label qualité
             </button>
             <span>•</span>
             <button 

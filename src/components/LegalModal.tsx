@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ShieldCheck, FileText, Cookie, Check, Sparkles } from 'lucide-react';
+import { X, ShieldCheck, FileText, Cookie, Check, Sparkles, Award } from 'lucide-react';
+import { LabelDocuments } from './LabelDocuments';
 import { getMapsConsent, setMapsConsent } from '../lib/consent';
 
-export type LegalTab = 'mentions' | 'privacy' | 'cookies';
+export type LegalTab = 'mentions' | 'label' | 'privacy' | 'cookies';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -95,6 +96,17 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 Mentions Légales
               </button>
               <button
+                onClick={() => setActiveTab('label')}
+                className={`flex items-center gap-2 py-3 px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors whitespace-nowrap ${
+                  activeTab === 'label'
+                    ? 'border-[#ff4d00] text-[#ff4d00]'
+                    : 'border-transparent text-zinc-400 hover:text-white'
+                }`}
+              >
+                <Award className="w-4 h-4" />
+                Label qualité
+              </button>
+              <button
                 onClick={() => setActiveTab('privacy')}
                 className={`flex items-center gap-2 py-3 px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'privacy'
@@ -162,8 +174,18 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                       L’ensemble des contenus (textes, images, visuels, logo, vidéos) sont la propriété exclusive de Convention Permis ou de leurs titulaires respectifs. Toute reproduction sans accord écrit préalable est strictement interdite.
                     </p>
                   </section>
+
+                  <section id="label-qualite" className="space-y-3">
+                    <h3 className="text-white font-bold text-base flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#ff4d00]"></span>
+                      4. Label qualité : documents mis à la disposition du public
+                    </h3>
+                    <LabelDocuments />
+                  </section>
                 </div>
               )}
+
+              {activeTab === 'label' && <LabelDocuments />}
 
               {activeTab === 'privacy' && (
                 <div className="space-y-6">
@@ -239,6 +261,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <div className="space-y-6">
                   <p className="text-zinc-300">
                     Ce site n'utilise <strong>aucun cookie de mesure d'audience ni aucun cookie publicitaire</strong>. Seule la carte Google Maps de la page Contact, service tiers, peut déposer des cookies : elle ne s'affiche qu'avec votre accord.
+                  </p>
+                  <p className="text-zinc-400 text-xs">
+                    Fréquentation du site : le nombre de visites est compté sans cookie et sans rien enregistrer sur votre appareil. Chaque visite est reconnue le jour même grâce à une empreinte technique (adresse IP et navigateur, rendues illisibles), effacée chaque jour ; seuls des totaux par jour et par mois sont conservés.
                   </p>
 
                   <div className="space-y-4">

@@ -18,11 +18,11 @@ import {
   ArrowRight
 } from 'lucide-react';
 
-import formationBManuelle from '../assets/images/formation_b_manuelle.webp';
 import formationBAuto from '../assets/images/renault_5_electrique.webp';
 import formationConduiteAccompagnee from '../assets/images/formation_conduite_accompagnee.webp';
 import formationMotoA2 from '../assets/images/formation_moto_a2.webp';
 import clioPic from '../assets/images/renault_clio.webp';
+import clio5Pic from '../assets/images/formation_b_auto.webp'; // Renault Clio 5 bleue (boîte manuelle)
 import mt07Pic from '../assets/images/yamaha_mt07.webp';
 import { FORFAITS, formatEuros, ACCELERATED_PACK, ACCELERATED_PACK_NOTE, STUDENT_PROOF_NOTE } from '../data/tarifs';
 
@@ -45,6 +45,7 @@ export interface FormationData {
   vehicle: string;
   vehicleImage: string;
   heroImage: string;
+  highlight?: string;
   description: string;
   objectives: string[];
   programSteps: { step: string; title: string; desc: string }[];
@@ -60,11 +61,11 @@ export const FORMATIONS_DETAILS: Record<FormationId, FormationData> = {
     badge: 'Formule Phare',
     subtitle: 'La maîtrise totale de la conduite traditionnelle',
     duration: '20h minimum réglementaires',
-    minAge: '17 ans (examen dès 17 ans)',
-    vehicle: 'Renault Clio 6 (boîte manuelle)',
-    vehicleImage: clioPic,
-    heroImage: formationBManuelle,
-    description: "Le permis B sur boîte manuelle reste la référence universelle. Il vous autorise à conduire tous les véhicules légers (manuels et automatiques). Chez Convention Permis, vous bénéficiez d'une pédagogie structurée avec évaluation initiale et leçons sur Renault Clio 6 récente.",
+    minAge: 'À partir de 16 ans',
+    vehicle: 'Renault Clio 5 (boîte manuelle)',
+    vehicleImage: clio5Pic,
+    heroImage: clio5Pic,
+    description: "Le permis B sur boîte manuelle reste la référence universelle. Il vous autorise à conduire tous les véhicules légers (manuels et automatiques). Chez Convention Permis, vous bénéficiez d'une pédagogie structurée avec évaluation initiale et leçons sur Renault Clio 5.",
     objectives: [
       'Maîtriser le maniement du véhicule (embrayage, passages de vitesse, démarrages en côte)',
       "Appréhender l'environnement routier et la circulation urbaine / autoroutière",
@@ -74,19 +75,17 @@ export const FORMATIONS_DETAILS: Record<FormationId, FormationData> = {
     programSteps: [
       { step: '01', title: 'Évaluation initiale', desc: 'Un premier rendez-vous de conduite pour estimer votre volume d\'heures personnalisé.' },
       { step: '02', title: 'Code de la Route 24/7', desc: 'Accès illimité à la plateforme en ligne et séries d\'entraînement en agence.' },
-      { step: '03', title: 'Leçons de conduite', desc: 'Formation pratique individuelle avec moniteur diplômé d\'État sur Renault Clio 6.' },
-      { step: '04', title: 'Examen blanc & Examen officiel', desc: 'Mise en situation réelle de l\'épreuve pratique puis accompagnement à l\'examen.' }
+      { step: '03', title: 'Leçons de conduite', desc: 'Formation pratique individuelle avec moniteur diplômé d\'État sur Renault Clio 5.' },
+      { step: '04', title: 'Examen blanc', desc: 'Mise en situation réelle de l\'épreuve pratique pour arriver prêt le jour de l\'examen.' }
     ],
     included: [
       'Évaluation initiale personnalisée',
       'Accès au code en ligne illimité',
       'Livret d\'apprentissage numérique',
-      '20h de conduite individuelle avec moniteur dédié',
-      'Accompagnement et représentation à l\'examen pratique',
-      'Gestion complète de votre dossier préfectoral (ANTS)'
+      '20h de conduite individuelle avec moniteur dédié'
     ],
     fundingOptions: ['Paiement en 3x ou 4x'],
-    prerequisites: ['ASSR 2 ou ASR', 'Journée Défense et Citoyenneté (JDC) ou attestation de recensement', 'Pièce d\'identité en cours de validité']
+    prerequisites: ['Pièce d\'identité en cours de validité']
   },
   'permis-b-auto': {
     id: 'permis-b-auto',
@@ -94,8 +93,8 @@ export const FORMATIONS_DETAILS: Record<FormationId, FormationData> = {
     badge: 'Apprentissage Rapide',
     subtitle: 'Conduisez plus sereinement avec moins d\'heures obligatoires',
     duration: '13h minimum réglementaires',
-    minAge: '17 ans (examen dès 17 ans)',
-    vehicle: 'Renault 5 électrique (boîte automatique)',
+    minAge: '16 ans (examen possible dès 17 ans)',
+    vehicle: 'Renault Clio 6 hybride et Renault 5 électrique (boîte automatique)',
     vehicleImage: formationBAuto,
     heroImage: formationBAuto,
     description: "Le permis BEA (Boîte d'Embrayage Automatique) permet un apprentissage plus rapide et plus fluide en supprimant la gestion de l'embrayage. Idéal pour réduire le stress au volant. Une simple passerelle de 7h sans examen permet de le convertir en permis B manuel après 6 mois !",
@@ -115,23 +114,23 @@ export const FORMATIONS_DETAILS: Record<FormationId, FormationData> = {
       'Évaluation initiale personnalisée',
       'Plateforme de Code en ligne illimitée',
       '13 heures de conduite en boîte automatique',
-      'Dossier ANTS et démarches administratives incluses',
-      'Accompagnement personnalisé le jour de l\'examen'
+      'Véhicules : Renault Clio 6 hybride et Renault 5 électrique'
     ],
     fundingOptions: ['Paiement en 3x ou 4x'],
-    prerequisites: ['Pièce d\'identité valide', 'Attestation JDC ou recensement']
+    prerequisites: ['Pièce d\'identité en cours de validité']
   },
   'conduite-accompagnee': {
     id: 'conduite-accompagnee',
     title: 'Conduite Accompagnée (AAC)',
     badge: 'Dès 15 ans',
     subtitle: 'Une expérience de la route renforcée avant l\'examen',
-    duration: '20h de formation + 3000 km accompagnés',
+    duration: '20h de formation + 1 an minimum de conduite accompagnée',
     minAge: 'Dès 15 ans',
     vehicle: 'Renault Clio 6 + véhicule des accompagnateurs',
     vehicleImage: clioPic,
     heroImage: formationConduiteAccompagnee,
-    description: "La Conduite Accompagnée (AAC) permet aux jeunes de se former dès 15 ans. Après une formation initiale en auto-école, l'élève parcourt au moins 3 000 km avec ses accompagnateurs. Résultat : plus d'expérience de la route le jour de l'examen et une surprime d'assurance réduite.",
+    highlight: "Important : il faut effectuer au minimum un an de conduite accompagnée avant de pouvoir passer l'examen pratique.",
+    description: "La Conduite Accompagnée (AAC) permet aux jeunes de se former dès 15 ans. Après une formation initiale en auto-école, l'élève conduit au minimum un an et parcourt au moins 3 000 km avec ses accompagnateurs avant de pouvoir passer l'examen pratique. Résultat : plus d'expérience de la route le jour de l'examen et une surprime d'assurance réduite.",
     objectives: [
       'Acquérir une solide expérience de la route avant l\'examen',
       'Réduire la période probatoire de 3 ans à 2 ans',
@@ -140,17 +139,16 @@ export const FORMATIONS_DETAILS: Record<FormationId, FormationData> = {
     ],
     programSteps: [
       { step: '01', title: 'Formation Initiale (20h)', desc: 'Apprentissage du code et des bases solides de la conduite avec un moniteur.' },
-      { step: '02', title: 'Rendez-vous Préalable (2h)', desc: 'Passage de relais convivial entre le moniteur, l\'élève et les accompagnateurs.' },
-      { step: '03', title: 'Phase de Conduite (1 à 3 ans)', desc: 'Réalisation d\'au moins 3 000 km en compagnie des parents sur des trajets variés.' },
-      { step: '04', title: 'Rendez-vous Pédagogiques', desc: '2 réunions de bilan à l\'auto-école pour ajuster la conduite et préparer l\'examen.' }
+      { step: '02', title: 'Rendez-vous préalable', desc: '1er rendez-vous pédagogique inclus, avec un parent ou un accompagnateur : passage de relais entre le moniteur, l\'élève et les accompagnateurs.' },
+      { step: '03', title: 'Phase de conduite (1 an minimum)', desc: 'Au minimum un an de conduite accompagnée et au moins 3 000 km sur des trajets variés, avant de pouvoir passer l\'examen pratique.' },
+      { step: '04', title: 'Rendez-vous de fin de formation', desc: '2e rendez-vous pédagogique inclus, avec un parent ou un accompagnateur. Il permet de délivrer l\'attestation de conduite accompagnée, signée par le moniteur et tamponnée par l\'auto-école.' }
     ],
     included: [
       'Code de la route illimité en ligne et en salle',
       '20h de cours de conduite pratique',
-      '1 RDV préalable (2h avec accompagnateurs)',
-      '2 Rendez-vous pédagogiques théoriques & pratiques',
-      'Livret de suivi élève et guide des accompagnateurs',
-      'Accompagnement à l\'examen du permis de conduire'
+      '2 rendez-vous pédagogiques : un rendez-vous préalable et un rendez-vous de fin de formation, avec un parent ou un accompagnateur',
+      'Attestation de conduite accompagnée, signée par le moniteur et tamponnée par l\'auto-école',
+      'Livret de suivi élève et guide des accompagnateurs'
     ],
     fundingOptions: ['Paiement en 3x ou 4x'],
     prerequisites: ['Âge minimum : 15 ans', 'Accord de l\'assurance du véhicule familial', 'ASSR 2']
@@ -176,15 +174,14 @@ export const FORMATIONS_DETAILS: Record<FormationId, FormationData> = {
       { step: '01', title: 'Code Moto (ETM)', desc: 'Préparation spécifique à l\'Épreuve Théorique Moto sur plateforme dédiée.' },
       { step: '02', title: 'Plateau à Villepinte (93)', desc: 'Exercices techniques hors circulation (vérifications, allure lente, freinage, évitement).' },
       { step: '03', title: 'Circulation Guidée', desc: 'Apprentissage des trajectoires de sécurité (virages, inter-files, autoroute).' },
-      { step: '04', title: 'Passage des Examens', desc: 'Présentation aux 2 épreuves officielles (Plateau + Circulation).' }
+      { step: '04', title: 'Passage des Examens', desc: 'Préparation aux 2 épreuves officielles (Plateau + Circulation).' }
     ],
     included: [
       'Accès plateforme ETM (Code Moto)',
       '8h d\'entraînement technique sur le plateau de Villepinte (93)',
       '12h de leçons de circulation sur Yamaha MT-07',
       'Prêt des équipements de piste si nécessaire',
-      'Présentation aux 2 épreuves d\'examen (Plateau & Circulation)',
-      'Gestion dossier ANTS'
+      'Préparation aux 2 épreuves d\'examen (Plateau & Circulation)'
     ],
     fundingOptions: ['Paiement en 3x ou 4x'],
     prerequisites: ['Équipement obligatoire : Casque homologué, gants CE, blouson renforcé, chaussures montantes', 'Âge minimum : 18 ans']
@@ -280,7 +277,7 @@ export const FormationDetailModal: React.FC<FormationDetailModalProps> = ({
               <div className="flex items-center gap-2 shrink-0">
                 <Car className="w-4 h-4 text-[#ff4d00]" />
                 <span className="text-zinc-400">Support :</span>
-                <span className="font-semibold text-white">{data.id === 'moto-a2' ? 'Yamaha MT-07 · Villepinte (93)' : data.vehicle.split('(')[0]}</span>
+                <span className="font-semibold text-white">{data.id === 'moto-a2' ? 'Yamaha MT-07 · Villepinte (93)' : data.id === 'permis-b-auto' ? 'Clio 6 hybride · Renault 5' : data.vehicle.split('(')[0]}</span>
               </div>
             </div>
 
@@ -341,6 +338,13 @@ export const FormationDetailModal: React.FC<FormationDetailModalProps> = ({
                       {data.description}
                     </p>
                   </div>
+
+                  {data.highlight && (
+                    <div className="p-4 rounded-2xl bg-[#ff4d00]/15 border border-[#ff4d00]/50 flex items-start gap-3">
+                      <Calendar className="w-5 h-5 text-[#ff4d00] shrink-0 mt-0.5" />
+                      <p className="text-white text-sm sm:text-base font-bold leading-snug">{data.highlight}</p>
+                    </div>
+                  )}
 
                   <div>
                     <h4 className="text-base font-bold text-white mb-3">Objectifs principaux</h4>

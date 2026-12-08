@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ShieldCheck, Settings, Gauge, ArrowRight, Sparkles } from 'lucide-react';
-import formationBManuelle from '../assets/images/formation_b_manuelle.webp';
+import clio5Img from '../assets/images/formation_b_auto.webp'; // Renault Clio 5 bleue
+import clio6Img from '../assets/images/formation_b_manuelle.webp'; // Renault Clio 6 grise
 import formationBAuto from '../assets/images/renault_5_electrique.webp';
 import formationMotoA2 from '../assets/images/formation_moto_a2.webp';
 import { VehicleScrollCinematic } from './VehicleScrollCinematic';
@@ -14,16 +15,30 @@ export const VehiclesPage: React.FC<VehiclesPageProps> = ({ onNavigate }) => {
   const vehicles = [
     {
       id: 'manuelle',
-      name: 'Renault Clio 6',
+      name: 'Renault Clio 5',
       type: 'Boîte Manuelle',
-      folderName: 'clio_grise',
-      fallbackImage: formationBManuelle,
+      folderName: '',
+      fallbackImage: clio5Img,
       formationTarget: 'permis-b-meca',
       desc: "Véhicule de référence pour l'apprentissage de la conduite. Sa maniabilité et son confort en font l'outil idéal pour maîtriser la boîte manuelle dans des conditions optimales.",
       features: [
         { icon: <Settings className="w-5 h-5" />, label: 'Boîte manuelle' },
         { icon: <ShieldCheck className="w-5 h-5" />, label: 'Double commande auto-école' },
         { icon: <Gauge className="w-5 h-5" />, label: 'Modèle récent' }
+      ]
+    },
+    {
+      id: 'auto-clio6',
+      name: 'Renault Clio 6 hybride',
+      type: 'Boîte Automatique',
+      folderName: 'clio_grise',
+      fallbackImage: clio6Img,
+      formationTarget: 'permis-b-auto',
+      desc: "La nouvelle Renault Clio 6 en motorisation hybride et boîte automatique : une conduite souple et silencieuse pour apprendre en toute sérénité.",
+      features: [
+        { icon: <Settings className="w-5 h-5" />, label: 'Boîte automatique' },
+        { icon: <ShieldCheck className="w-5 h-5" />, label: 'Double commande auto-école' },
+        { icon: <Gauge className="w-5 h-5" />, label: 'Motorisation hybride' }
       ]
     },
     {
@@ -96,7 +111,7 @@ export const VehiclesPage: React.FC<VehiclesPageProps> = ({ onNavigate }) => {
                   badgeText={`${v.name} • 360°`}
                 />
               ) : (
-                /* Renault 5 électrique : vraie photo (pas de séquence 360° disponible) */
+                /* Vraie photo (pas de séquence 360° disponible) */
                 <div
                   className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl bg-[#09090b] border border-white/10 shadow-2xl"
                   style={{ aspectRatio: '16/10' }}

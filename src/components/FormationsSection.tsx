@@ -11,11 +11,11 @@ import {
   ArrowRight
 } from 'lucide-react';
 
-import formationBManuelle from '../assets/images/formation_b_manuelle.webp';
+import formationBManuelle from '../assets/images/formation_b_auto.webp'; // Renault Clio 5 bleue (boîte manuelle)
 import formationBAuto from '../assets/images/renault_5_electrique.webp';
 import formationConduiteAccompagnee from '../assets/images/formation_conduite_accompagnee.webp';
 import formationMotoA2 from '../assets/images/formation_moto_a2.webp';
-import formationBManuelleStatic from '../assets/images/formation_b_manuelle.webp';
+import clio6Static from '../assets/images/formation_b_manuelle.webp'; // Renault Clio 6 grise (boîte automatique)
 import formationMotoA2Static from '../assets/images/formation_moto_a2.webp';
 import { ClioScrollThumbnail } from './ClioScrollThumbnail';
 import { FORFAITS, formatEuros, ACCELERATED_PACK, ACCELERATED_PACK_NOTE, STUDENT_PROOF_NOTE } from '../data/tarifs';
@@ -98,8 +98,8 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
       features: [
         'Évaluation initiale personnalisée',
         'Code en ligne illimité',
-        "Accompagnement à l'examen",
-        'Véhicule : Renault Clio 6',
+        'Âge requis : à partir de 16 ans',
+        'Véhicule : Renault Clio 5',
       ],
     },
     {
@@ -110,7 +110,8 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
       features: [
         'Évaluation initiale personnalisée',
         'Code en ligne illimité',
-        'Véhicule : Renault 5 électrique',
+        'Âge requis : à partir de 16 ans',
+        'Véhicules : Renault Clio 6 hybride et Renault 5 électrique',
         'Caméra de recul et cockpit digital',
         'Passerelle possible vers la boîte manuelle',
       ],
@@ -121,7 +122,8 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
       image: formationConduiteAccompagnee,
       title: 'Conduite\naccompagnée',
       features: [
-        'Rendez-vous pédagogiques',
+        '2 rendez-vous pédagogiques inclus (préalable et fin de formation)',
+        "1 an minimum de conduite accompagnée avant l'examen pratique",
         'Livret de suivi élève & parents',
         'Assurance jeune conducteur souvent plus avantageuse',
         'Période probatoire réduite à 2 ans',
@@ -204,11 +206,11 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
                 className="flex flex-col bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-white/30 transition-colors"
               >
                 <div className="h-48 sm:h-52 w-full overflow-hidden relative">
-                  {formation.id === 'permis-b-meca' ? (
+                  {formation.id === 'permis-b-auto' ? (
                     <ClioScrollThumbnail
                       folderName="clio_grise"
                       totalFrames={60}
-                      fallbackImage={formationBManuelleStatic}
+                      fallbackImage={clio6Static}
                       className="w-full h-full"
                     />
                   ) : formation.id === 'moto-a2' ? (
