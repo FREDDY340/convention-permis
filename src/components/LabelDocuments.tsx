@@ -2,7 +2,7 @@ import React from 'react';
 import { FileText, ExternalLink, Download } from 'lucide-react';
 
 // Documents du label « Qualité des formations au sein des écoles de conduite » (arrêté du 26 février 2018 modifié),
-// fournis par l'auto-école le 07/12/2026. Fichiers PDF d'origine (texte vectoriel, net à tous les zooms) dans public/label/.
+// fournis par l'auto-école le 07/12/2026 (rendez-vous post-permis : 29/12/2026). Fichiers PDF d'origine (texte vectoriel, net à tous les zooms) dans public/label/.
 interface LabelDoc {
   titre: string;
   detail: string;
@@ -33,6 +33,12 @@ const GROUPES: { titre: string; docs: LabelDoc[] }[] = [
     titre: 'Évaluation des élèves',
     docs: [
       { titre: "Procédé d'évaluation", detail: 'Évaluation de départ, évaluations en cours et en fin de formation', fichier: '08-procede-evaluation.pdf', pages: 1 },
+    ],
+  },
+  {
+    titre: 'Après le permis',
+    docs: [
+      { titre: 'Le rendez-vous post-permis', detail: 'Formation complémentaire de 7 heures pour réduire la période probatoire', fichier: '05-rendez-vous-post-permis.pdf', pages: 1 },
     ],
   },
   {
