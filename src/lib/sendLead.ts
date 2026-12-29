@@ -6,7 +6,7 @@ const DELAI_MS = 20000;
 
 export type LeadFields = Record<string, string | boolean>;
 /** Formulaire d'origine : le serveur en déduit l'objet du mail (jamais fourni par le visiteur). */
-export type LeadForm = 'contact' | 'evaluation';
+export type LeadForm = 'contact' | 'evaluation' | 'reclamation';
 
 /** Erreur d'envoi. `message` est le texte du serveur à montrer au visiteur, vide pour une coupure réseau. */
 export class LeadError extends Error {}

@@ -83,7 +83,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-white/10 bg-white/[0.02] px-6 gap-2 overflow-x-auto">
+            <div className="flex shrink-0 border-b border-white/10 bg-white/[0.02] px-6 gap-2 overflow-x-auto">
               <button
                 onClick={() => setActiveTab('mentions')}
                 className={`flex items-center gap-2 py-3 px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-colors whitespace-nowrap ${
@@ -205,10 +205,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                       2. Données collectées sur ce site
                     </h3>
                     <p>
-                      Le formulaire de contact recueille uniquement : nom, prénom, adresse e-mail, téléphone, formation souhaitée, statut étudiant et votre message.
+                      Le formulaire de contact recueille uniquement : nom, prénom, adresse e-mail, téléphone, formation souhaitée, statut étudiant et votre message. Le formulaire de réclamation recueille : nom, prénom, adresse e-mail, téléphone (facultatif), votre qualité (élève, parent…), l'objet et le texte de la réclamation.
                     </p>
                     <ul className="list-disc list-inside space-y-1 text-zinc-400 pl-2">
-                      <li><strong>Finalité :</strong> répondre à votre demande et vous recontacter.</li>
+                      <li><strong>Finalité :</strong> répondre à votre demande ou à votre réclamation et vous recontacter.</li>
                       <li><strong>Base légale :</strong> mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</li>
                       <li><strong>Durée de conservation :</strong> 3 ans maximum après le dernier contact.</li>
                     </ul>

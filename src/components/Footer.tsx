@@ -160,6 +160,12 @@ export const Footer: React.FC<FooterProps> = ({
               Label qualité et documents
             </button>
             <button 
+              onClick={() => onNavigate('reclamation')} 
+              className="text-left text-sm hover:text-white transition-colors"
+            >
+              Déposer une réclamation
+            </button>
+            <button 
               onClick={() => onOpenLegal('privacy')} 
               className="text-left text-sm hover:text-white transition-colors"
             >

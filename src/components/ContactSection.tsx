@@ -2,16 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Phone, Mail, MapPin, Clock, ArrowRight, ShieldCheck, CheckCircle2, MessageCircle } from 'lucide-react';
 import type { LegalTab } from './LegalModal';
+import { ComplaintForm } from './ComplaintForm';
 import { LeadError, sendLead } from '../lib/sendLead';
 import { CONSENT_EVENT, getMapsConsent, setMapsConsent } from '../lib/consent';
 import { CALLBACK_DELAY, CONTACT_EMAIL, FORMATION_LABELS, PHONE_DISPLAY, PHONE_TEL, STUDENT_DISCOUNT, WHATSAPP_URL, formatEuros } from '../data/tarifs';
 
+export type ContactTab = 'inscription' | 'reclamation';
+
 interface ContactSectionProps {
   selectedFormation?: string;
   onOpenLegal?: (tab: LegalTab) => void;
+  onglet: ContactTab;
+  onOnglet: (o: ContactTab) => void;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ selectedFormation, onOpenLegal }) => {
+export const ContactSection: React.FC<ContactSectionProps> = ({ selectedFormation, onOpenLegal, onglet, onOnglet }) => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [siteWeb, setSiteWeb] = useState(''); // champ piège anti-robots, invisible pour un visiteur
   const [errMsg, setErrMsg] = useState('');
@@ -104,6 +109,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedFormatio
             variants={itemVariants}
             className="lg:col-span-7 bg-[#0f0f11] border border-white/5 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl"
           >
+            <div role="tablist" aria-label="Choix du formulaire" className="grid grid-cols-2 gap-1.5 p-1.5 mb-8 rounded-xl bg-[#18181b] border border-white/10">
+              {([['inscription', 'Inscription et renseignements'], ['reclamation', 'Réclamation']] as const).map(([id, titre]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  id={`onglet-${id}`}
+                  aria-selected={onglet === id}
+                  aria-controls="panneau-formulaire"
+                  onClick={() => onOnglet(id)}
+                  className={`px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                    onglet === id ? 'bg-[#ff4d00] text-black' : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {titre}
+                </button>
+              ))}
+            </div>
+            <div role="tabpanel" id="panneau-formulaire" aria-labelledby={`onglet-${onglet}`}>
+            {/* Les deux formulaires restent montés : la saisie est conservée d'un onglet à l'autre */}
+            <div className={onglet === 'reclamation' ? '' : 'hidden'}>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Déposer une réclamation</h2>
+                <p className="text-zinc-400 text-sm mb-8 leading-relaxed max-w-md">
+                  Un désaccord ou une insatisfaction ? Expliquez-nous la situation. Ce formulaire est réservé aux réclamations.
+                </p>
+                <ComplaintForm onOpenLegal={onOpenLegal} />
+            </div>
+            <div className={onglet === 'inscription' ? '' : 'hidden'}>
             <motion.h2 variants={itemVariants} className="text-2xl sm:text-3xl font-bold text-white mb-3">Prêt à passer votre permis ?</motion.h2>
             <motion.p variants={itemVariants} className="text-zinc-400 text-sm mb-8 leading-relaxed max-w-md">
               Remplissez le formulaire ci-dessous. Un conseiller pédagogique
@@ -273,6 +306,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedFormatio
               </motion.button>
             </form>
             )}
+            </div>
+            </div>
           </motion.div>
 
           {/* Middle Block: Contact Info */}

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { FormationsSection } from './components/FormationsSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { ContactSection } from './components/ContactSection';
+import { ContactSection, type ContactTab } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ShowreelModal } from './components/ShowreelModal';
 import { ContactModal } from './components/ContactModal';
@@ -27,6 +27,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [contactTab, setContactTab] = useState<ContactTab>('inscription');
   const [workOpen, setWorkOpen] = useState(false);
   const [workCategory, setWorkCategory] = useState('TOUS');
   const [selectedFormation, setSelectedFormation] = useState('');
@@ -40,6 +41,24 @@ export default function App() {
     setDetailFormationId(formationId);
     setDetailModalOpen(true);
   };
+
+  const handleShowContact = () => {
+    setActiveSection('contact');
+    setTimeout(() => document.getElementById('contact-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
+  };
+
+  // Lien direct vers le formulaire de réclamation : https://conventionpermis.fr/#reclamation
+  useEffect(() => {
+    const ouvrir = () => {
+      if (window.location.hash === '#reclamation') {
+        setContactTab('reclamation');
+        handleShowContact();
+      }
+    };
+    ouvrir();
+    window.addEventListener('hashchange', ouvrir);
+    return () => window.removeEventListener('hashchange', ouvrir);
+  }, []);
 
   const handleNavigate = (sectionId: string) => {
     if (sectionId === 'work') {
@@ -57,13 +76,16 @@ export default function App() {
       return;
     }
 
+    if (sectionId === 'reclamation' || sectionId === 'contact') {
+      setContactTab(sectionId === 'reclamation' ? 'reclamation' : 'inscription');
+      handleShowContact();
+      return;
+    }
+
     setActiveSection(sectionId);
     
     setTimeout(() => {
-      if (sectionId === 'contact') {
-        const el = document.getElementById('contact-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else if (sectionId === 'about') {
+      if (sectionId === 'about') {
         const el = document.getElementById('about-section');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       } else if (sectionId === 'formations') {
@@ -81,6 +103,7 @@ export default function App() {
   };
 
   const handleRegister = (formationId?: string) => {
+    setContactTab('inscription');
     if (formationId) {
       setSelectedFormation(formationId);
     }
@@ -131,7 +154,9 @@ export default function App() {
             onOpenDetail={handleOpenFormationDetail}
           />
           <TestimonialsSection />
-          <ContactSection 
+          <ContactSection
+            onglet={contactTab}
+            onOnglet={setContactTab} 
             selectedFormation={selectedFormation}
             onOpenLegal={handleOpenLegal}
           />
